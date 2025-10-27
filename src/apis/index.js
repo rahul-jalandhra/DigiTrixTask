@@ -19,7 +19,7 @@ api.interceptors.response.use(
 
 export const fetchAllUsers = async (page) => {
   try {
-    const response = await api.get('/users', { params: { page } });
+    const response = await api.get('/users', { params: { page,per_page:8 } });
     return response.data;
   } catch (error) {
     console.error('Error fetching users:', error);
