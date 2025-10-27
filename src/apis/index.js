@@ -3,7 +3,10 @@ import { BASE_URL } from '../utils/constants';
 
 const api = axios.create({
   baseURL: BASE_URL,
-  headers: { 'Content-Type': 'application/json' },
+  headers: {
+    'Content-Type': 'application/json',
+    'x-api-key': 'reqres-free-v1'
+  },
 });
 
 api.interceptors.response.use(

@@ -8,6 +8,7 @@ import {
   RefreshControl,
   TextInput,
   TouchableOpacity,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
@@ -34,8 +35,6 @@ const HomeScreen = () => {
         if (requestedPage === 1) {
           if (isRefresh) setRefreshing(true);
           else setLoading(true);
-        } else {
-          setLoadingMore(true);
         }
 
         const res = await fetchAllUsers(requestedPage);
@@ -50,6 +49,7 @@ const HomeScreen = () => {
         setPage(res?.page ?? requestedPage);
         setTotalPages(res?.total_pages ?? 1);
       } catch (error) {
+        Alert.alert('API Error: ','Failed to fetch users. Please try again later.');
         console.error('Failed to fetch users:', error);
       } finally {
         setLoading(false);
@@ -72,7 +72,10 @@ const HomeScreen = () => {
   const handleLoadMore = () => {
     if (loading || loadingMore || refreshing) return;
     if (page >= totalPages) return;
-    handleFetchUsers(page + 1, false);
+    setLoadingMore(true);
+    setTimeout(() => {
+      handleFetchUsers(page + 1, false);
+    }, 1000);
   };
 
   const filteredUsers = useMemo(() => {
@@ -193,7 +196,6 @@ const HomeScreen = () => {
           ListEmptyComponent={<Text style={styles.emptyText}>No users found</Text>}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#007AFF" />}
           onEndReached={handleLoadMore}
-          onEndReachedThreshold={0.5}
           ListFooterComponent={ListFooter}
         />
       )}
