@@ -169,6 +169,7 @@ const HomeScreen = () => {
       <TextInput
         placeholder="Search users..."
         style={styles.searchInput}
+        placeholderTextColor={'gray'}
         value={searchQuery}
         onChangeText={setSearchQuery}
         returnKeyType="search"
@@ -222,6 +223,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     fontSize: 16,
     backgroundColor: '#fff',
+    marginTop:8
   },
   resetButton: {
     marginLeft: 8,
