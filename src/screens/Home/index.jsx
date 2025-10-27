@@ -271,5 +271,5 @@ const styles = StyleSheet.create({
   pairRow: {
     flexDirection: 'row',
     alignItems: 'stretch',
-  },
+  }, 
 });
